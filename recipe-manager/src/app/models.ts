@@ -28,3 +28,10 @@ export interface Recipe {
   ingredients: RecipeIngredient[];
   tags?: string[];
 }
+
+export interface ShoppingItem {
+  ingredientId: number;
+  name: string;
+  quantity: number;
+  unit: 'g' | 'ml' | 'pcs';
+}

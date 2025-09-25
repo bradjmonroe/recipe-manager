@@ -1,1 +1,22 @@
-<p>recipes-index works!</p>
+<section class="page">
+    <header class="flex">
+      <h2>Recipes</h2>
+      <a routerLink="/pantry">Pantry</a>
+      <a routerLink="/shopping">Shopping</a>
+    </header>
+
+    <input placeholder="Filter..." [(ngModel)]="term" />
+
+    @if (api.recipes() === null) {
+      <p>Loading…</p>
+    } @else {
+      <ul>
+        @for (r of filtered(); track r.id) {
+          <li>
+            <a [routerLink]="['/recipes', r.id]">{{ r.name }}</a>
+            <small> ({{ r.ingredients.length }} ingredients)</small>
+          </li>
+        }
+      </ul>
+    }
+</section>
