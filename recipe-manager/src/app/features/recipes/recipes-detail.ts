@@ -19,7 +19,7 @@ import { Recipe } from '../../models';
   templateUrl: './recipes-detail.html',
   styleUrls: ['./recipes-detail.scss']
 })
-export class RecipesDetailComponent implements OnInit {
+export class RecipesDetail implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   api = inject(ApiService);
