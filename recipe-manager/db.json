@@ -1,0 +1,22 @@
+{
+  "ingredients": [
+    { "id": 1, "name": "Flour", "unit": "g", "unitCost": 0.002 },
+    { "id": 2, "name": "Egg", "unit": "pcs", "unitCost": 0.25 }
+  ],
+  "pantry": [
+    { "id": 1, "ingredientId": 1, "quantity": 1000 },
+    { "id": 2, "ingredientId": 2, "quantity": 6 }
+  ],
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Pancakes",
+      "steps": ["Mix", "Fry"],
+      "ingredients": [
+        { "ingredientId": 1, "quantity": 200 },
+        { "ingredientId": 2, "quantity": 2 }
+      ],
+      "tags": ["breakfast"]
+    }
+  ]
+}
