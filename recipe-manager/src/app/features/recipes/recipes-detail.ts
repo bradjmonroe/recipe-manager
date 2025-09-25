@@ -8,7 +8,7 @@ import {
   FormGroup,
   Validators
 } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location  } from '@angular/common';
 import { ApiService } from '../../core/http/api.service';
 import { Recipe } from '../../models';
 
@@ -20,6 +20,7 @@ import { Recipe } from '../../models';
   styleUrls: ['./recipes-detail.scss']
 })
 export class RecipesDetail implements OnInit {
+  constructor(private location: Location) {}
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   api = inject(ApiService);
@@ -85,5 +86,9 @@ export class RecipesDetail implements OnInit {
   save() {
     if (this.form.invalid) return;
     this.api.upsertRecipe(this.form.value).subscribe(() => history.back());
+  }
+
+  cancel() {
+    this.location.back();
   }
 }

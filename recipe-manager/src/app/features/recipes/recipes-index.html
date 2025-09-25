@@ -1,22 +1,23 @@
-<section class="page">
-    <header class="flex">
-      <h2>Recipes</h2>
-      <a routerLink="/pantry">Pantry</a>
-      <a routerLink="/shopping">Shopping</a>
-    </header>
+<section>
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <h2 class="m-0">Recipes</h2>
+    <div class="ms-auto">
+      <input class="form-control" placeholder="Filter..." [(ngModel)]="term" />
+    </div>
+  </div>
 
-    <input placeholder="Filter..." [(ngModel)]="term" />
-
-    @if (api.recipes() === null) {
-      <p>Loading…</p>
-    } @else {
-      <ul>
-        @for (r of filtered(); track r.id) {
-          <li>
-            <a [routerLink]="['/recipes', r.id]">{{ r.name }}</a>
-            <small> ({{ r.ingredients.length }} ingredients)</small>
-          </li>
-        }
-      </ul>
-    }
+  @if (api.recipes() === null) {
+    <div class="alert alert-info">Loading…</div>
+  } @else {
+    <ul class="list-group">
+      @for (r of filtered(); track r.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <a [routerLink]="['/recipes', r.id]" class="text-decoration-none">{{ r.name }}</a>
+          <span class="badge bg-primary-subtle text-primary-emphasis">
+            {{ r.ingredients.length }} ingredients
+          </span>
+        </li>
+      }
+    </ul>
+  }
 </section>
